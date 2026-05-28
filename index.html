@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>점심 메뉴 고르기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="picker">
+        <div class="picker__header">
+          <div>
+            <p class="eyebrow">Lunch Picker</p>
+            <h1>오늘 점심은?</h1>
+          </div>
+          <button class="icon-button" id="surpriseButton" type="button" aria-label="아무거나 추천">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <div class="spotlight" aria-live="polite">
+          <div class="spotlight__visual" id="resultVisual">🍜</div>
+          <div class="spotlight__content">
+            <p id="resultType">든든한 한식</p>
+            <h2 id="resultName">김치찌개</h2>
+            <p id="resultReason">비 오는 날에도 실패 없는 뜨끈한 선택입니다.</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="추천 조건">
+          <div class="control-group">
+            <span class="control-label">기분</span>
+            <div class="segmented" id="moodFilters">
+              <button type="button" class="is-active" data-filter="mood" data-value="all">전체</button>
+              <button type="button" data-filter="mood" data-value="light">가볍게</button>
+              <button type="button" data-filter="mood" data-value="comfort">든든하게</button>
+              <button type="button" data-filter="mood" data-value="spicy">매콤하게</button>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <label class="field">
+              <span>예산</span>
+              <select id="budgetSelect">
+                <option value="all">상관없음</option>
+                <option value="low">1만원 이하</option>
+                <option value="mid">1.5만원 이하</option>
+                <option value="high">조금 써도 됨</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>식사 시간</span>
+              <select id="timeSelect">
+                <option value="all">상관없음</option>
+                <option value="quick">30분 안에</option>
+                <option value="normal">여유롭게</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" id="pickButton" type="button">
+              <span aria-hidden="true">🎲</span>
+              메뉴 뽑기
+            </button>
+            <button class="secondary-button" id="favoriteButton" type="button">
+              <span aria-hidden="true">☆</span>
+              후보 저장
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <section>
+          <div class="section-title">
+            <h2>오늘의 후보</h2>
+            <button id="clearFavorites" type="button">비우기</button>
+          </div>
+          <ul class="menu-list" id="favoriteList"></ul>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>전체 메뉴</h2>
+            <span id="countLabel">0개</span>
+          </div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
